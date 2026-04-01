@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Consultoría — Ciencia de Datos & Narrativa Visual"
+version = "1.0.0"
+id = "artifacts/consultoria"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22706
+
+[services.development]
+run = "pnpm --filter @workspace/consultoria run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/consultoria", "run", "build" ]
+publicDir = "artifacts/consultoria/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22706"
+BASE_PATH = "/"
